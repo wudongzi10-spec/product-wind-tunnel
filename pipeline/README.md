@@ -34,9 +34,12 @@ pipeline/
     └── evidence_sample.jsonl   # 证据湖样本（8 条，真实来源可溯；正式赛程替换为万条级）
 ```
 
-## 证据采集说明（正式赛程）
+## 证据湖数据
 
-演示证据湖为 8 条人工调研样本（来源链接内嵌，可逐条核验）。万条级采集使用平台官方导出 / 公开 API（Amazon 评论导出、Reddit API），遵守各平台 ToS；采集 schema 与 `evidence_sample.jsonl` 一致（`id / kind / segment / fact / source / collected`），入库即编号，全流程可溯源。
+两层数据源，均可复现：
+
+1. **桌面研究证据**（`data/evidence_sample.jsonl`，8 条，来源链接内嵌可逐条核验）——用于快速演示；
+2. **大规模真实语料**（[analysis/](../analysis/) 采集产出）——Amazon Reviews 2023 学术数据集两类目全量扫描 + Reddit 照护社区归档，处理后语料在 `analysis/data/processed/`，运行 `analysis/fetch_*.py` 可完整重建。正式运行时将 `config.yaml` 的 `evidence_file` 指向处理后语料即可。
 
 ## 迁移到其他品类
 

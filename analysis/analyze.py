@@ -48,7 +48,7 @@ THEMES = {
 def load_jsonl(path: Path) -> list:
     if not path.exists():
         return []
-    return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [json.loads(l) for l in path.read_text(encoding="utf-8").split("\n") if l.strip()]
 
 
 def code_themes(text: str) -> list:
@@ -56,10 +56,14 @@ def code_themes(text: str) -> list:
 
 
 def main() -> None:
-    pers = load_jsonl(P / "pers_reviews.jsonl")
-    narr = load_jsonl(P / "keyword_reviews.jsonl")
+    pers = load_jsonl(P / "pers_reviews.jsonl") + load_jsonl(P / "pers_reviews_hh.jsonl")
+    narr = load_jsonl(P / "keyword_reviews.jsonl") + load_jsonl(P / "keyword_reviews_hh.jsonl")
     reddit = load_jsonl(P / "reddit_posts.jsonl")
-    amz_stats = json.load(open(P / "amazon_stats.json", encoding="utf-8")) if (P / "amazon_stats.json").exists() else {}
+    amz_stats = {}
+    for name in ["amazon_stats.json", "amazon_hh_stats.json"]:
+        if (P / name).exists():
+            for k, v in json.load(open(P / name, encoding="utf-8")).items():
+                amz_stats[k] = amz_stats.get(k, 0) + v
 
     counts = defaultdict(Counter)  # theme -> source -> n
     quotes = defaultdict(list)     # theme -> [(weight, rec)]
@@ -103,21 +107,25 @@ def main() -> None:
                     "link": rec.get("permalink", ""),
                 }, ensure_ascii=False) + "\n")
 
-    # --- fig1: 主题频次 ---
+    # --- fig1: 主题相对频次（各源内占比, 便于跨源对比; 绝对数见 theme_stats.csv） ---
+    n_amz = len(pers) + len(narr)
+    n_rdt = max(len(reddit), 1)
     fig, ax = plt.subplots(figsize=(10, 5.5))
     y = range(len(themes_sorted))
-    a_vals = [counts[t]["Amazon 评论"] for t in themes_sorted]
-    r_vals = [counts[t]["Reddit 照护社区"] for t in themes_sorted]
-    ax.barh([i + 0.2 for i in y], a_vals, height=0.38, label="Amazon 评论（用户侧）", color="#2b6cb0")
-    ax.barh([i - 0.2 for i in y], r_vals, height=0.38, label="Reddit 照护社区（买家侧）", color="#dd6b20")
+    a_pct = [counts[t]["Amazon 评论"] * 100.0 / n_amz for t in themes_sorted]
+    r_pct = [counts[t]["Reddit 照护社区"] * 100.0 / n_rdt for t in themes_sorted]
+    ax.barh([i + 0.2 for i in y], a_pct, height=0.38,
+            label=f"Amazon 评论·用户侧 (n={n_amz:,})", color="#2b6cb0")
+    ax.barh([i - 0.2 for i in y], r_pct, height=0.38,
+            label=f"Reddit 照护社区·买家侧 (n={n_rdt:,})", color="#dd6b20")
     ax.set_yticks(list(y)); ax.set_yticklabels(themes_sorted); ax.invert_yaxis()
-    ax.set_xlabel("命中条数")
-    ax.set_title("长者安全品类 · 用户之声主题编码（真实语料）")
+    ax.set_xlabel("占该数据源语料比例 %")
+    ax.set_title("长者安全品类 · 用户之声主题编码：买家与用户关注点的系统性分离")
     ax.legend()
-    for i, v in enumerate(a_vals):
-        ax.text(v, i + 0.2, f" {v}", va="center", fontsize=8)
-    for i, v in enumerate(r_vals):
-        ax.text(v, i - 0.2, f" {v}", va="center", fontsize=8)
+    for i, (p, c) in enumerate(zip(a_pct, [counts[t]["Amazon 评论"] for t in themes_sorted])):
+        ax.text(p, i + 0.2, f" {p:.1f}% ({c})", va="center", fontsize=7)
+    for i, (p, c) in enumerate(zip(r_pct, [counts[t]["Reddit 照护社区"] for t in themes_sorted])):
+        ax.text(p, i - 0.2, f" {p:.1f}% ({c})", va="center", fontsize=7)
     plt.tight_layout(); plt.savefig(FIG / "fig1_theme_freq.png", dpi=150); plt.close()
 
     # --- fig2: 差评构成 ---
