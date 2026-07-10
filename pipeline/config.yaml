@@ -1,0 +1,28 @@
+# 产品风洞 · 运行配置
+# 方法论品类无关：更换 brief 与数据源即可迁移至充电 / 影音 / 任意品类
+
+brief: |
+  品类：安克创新 · 智能家居（eufy）
+  任务：为 eufy 在"长者居家安全"场景完成一次 AI 原生的产品定义。
+  企业能力背景：全球消费电子渠道（Amazon 强势）、eufy 安防生态与"免订阅"品牌资产、
+  eufy AICore/HomeBase 本地 AI 算力、硬件供应链与 NPI 体系。
+
+evidence_file: data/evidence_sample.jsonl   # 证据湖（演示为 8 条样本；正式赛程替换为万条级采集）
+
+provider: auto        # auto | anthropic | openai | offline
+model:
+  anthropic: claude-fable-5
+  openai: gpt-5
+max_tokens: 4000
+
+output_dir: outputs
+
+# 各阶段落盘文件名（与 demo/ 目录的示范运行产出一一对应）
+stages:
+  - {name: s1_scout,    prompt: prompts/s1_scout.md,    inputs: [],                                 output: 01_机会地图.md}
+  - {name: s2_personas, prompt: prompts/s2_personas.md, inputs: [01_机会地图.md],                    output: 02a_用户替身卡.md}
+  - {name: s2_concepts, prompt: prompts/s2_concepts.md, inputs: [01_机会地图.md],                    output: 02b_概念候选.md}
+  - {name: s3_tunnel,   prompt: prompts/s3_tunnel.md,   inputs: [02a_用户替身卡.md, 02b_概念候选.md], output: 03_风洞对抗实录.md}
+  - {name: s4_experts,  prompt: prompts/s4_experts.md,  inputs: [03_风洞对抗实录.md],                output: 04_专家陪审团裁定.md}
+  - {name: s4_proposal, prompt: prompts/s4_proposal.md, inputs: [01_机会地图.md, 02a_用户替身卡.md, 03_风洞对抗实录.md, 04_专家陪审团裁定.md], output: 05_产品提案.md}
+  - {name: audit,       prompt: prompts/auditor.md,     inputs: [05_产品提案.md],                    output: 06_审计报告.md}
