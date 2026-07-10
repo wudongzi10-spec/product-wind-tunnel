@@ -1,0 +1,77 @@
+{
+  "target_asin": "B08DXD8LSR",
+  "target_title": "eufy Security, Battery S200 Video Doorbell Kit, Wire-free Doorbell, Free Wireless Chime, Wi-Fi Connectivity, 1080p-Grade Resolution, No Monthly Fees, 120-day Battery, AI Detection, 2-Way Audio",
+  "reviews": 1639,
+  "negative": 407,
+  "actual_ranking": [
+    {
+      "theme": "客服/保修",
+      "n": 154,
+      "pct": 37.8
+    },
+    {
+      "theme": "电池续航",
+      "n": 81,
+      "pct": 19.9
+    },
+    {
+      "theme": "安装/角度",
+      "n": 60,
+      "pct": 14.7
+    },
+    {
+      "theme": "价格/不值",
+      "n": 29,
+      "pct": 7.1
+    },
+    {
+      "theme": "连接/中枢稳定性",
+      "n": 25,
+      "pct": 6.1
+    },
+    {
+      "theme": "画质/夜视落差",
+      "n": 23,
+      "pct": 5.7
+    },
+    {
+      "theme": "订阅/云费用预期摩擦",
+      "n": 16,
+      "pct": 3.9
+    },
+    {
+      "theme": "侦测误报/漏报",
+      "n": 16,
+      "pct": 3.9
+    },
+    {
+      "theme": "通知延迟/人已走",
+      "n": 12,
+      "pct": 2.9
+    },
+    {
+      "theme": "App 体验",
+      "n": 5,
+      "pct": 1.2
+    }
+  ],
+  "predicted": [
+    "通知延迟/人已走",
+    "电池续航",
+    "侦测误报/漏报",
+    "连接/中枢稳定性",
+    "订阅/云费用预期摩擦"
+  ],
+  "actual_top5": [
+    "客服/保修",
+    "电池续航",
+    "安装/角度",
+    "价格/不值",
+    "连接/中枢稳定性"
+  ],
+  "hits": [
+    "电池续航",
+    "连接/中枢稳定性"
+  ],
+  "precision_at_5": 0.4
+}
