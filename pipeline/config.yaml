@@ -7,11 +7,12 @@ brief: |
   企业能力背景：全球消费电子渠道（Amazon 强势）、eufy 安防生态与"免订阅"品牌资产、
   eufy AICore/HomeBase 本地 AI 算力、硬件供应链与 NPI 体系。
 
-evidence_file: data/evidence_sample.jsonl   # 证据湖（演示为 8 条样本；正式赛程替换为万条级采集）
+evidence_file: data/evidence_sample.jsonl   # 人工整理的9条证据卡样本；原始候选语料不能直接拼入上下文
 
 provider: auto        # auto | anthropic | openai | offline
 model:
-  anthropic: claude-fable-5
+  # 示例默认值；在线运行前可用 ANTHROPIC_MODEL / OPENAI_MODEL 覆盖，并记录在运行档案中。
+  anthropic: claude-sonnet-4-20250514
   openai: gpt-5
 max_tokens: 4000
 

@@ -1,0 +1,33 @@
+{
+  "title_candidate_audit": {
+    "candidate_products": 1204,
+    "obvious_non_device_title_hits": 1019,
+    "obvious_non_device_share": 0.8463,
+    "candidate_product_reviews": 17486,
+    "reviews_from_obvious_non_device_titles": 13886,
+    "review_noise_share": 0.7941,
+    "interpretation": "保守标题规则给出的明显噪声下界；剩余候选仍需人工分类，不能自动称为 PERS。"
+  },
+  "deprecated_27_percent_claim": {
+    "title_candidate_negative_reviews": 2491,
+    "fall_hits_in_title_candidate_negatives": 8,
+    "narrative_query_negative_reviews": 2786,
+    "fall_hits_in_narrative_query_negatives": 1434,
+    "combined_negative_reviews": 5277,
+    "combined_fall_hits": 1442,
+    "interpretation": "旧结论把已按跌倒叙事预筛的样本重新计入分母，形成循环性高频；不得解释为 PERS 行业发生率或设备失灵率。"
+  },
+  "deprecated_78x_claim": {
+    "reddit_query_enriched_posts": 1662,
+    "privacy_dictionary_hits": 212,
+    "privacy_hits_from_camera_query": 152,
+    "camera_query_share_of_privacy_hits": 0.717,
+    "interpretation": "Reddit 抽样直接含 camera 查询且与 Amazon 抽样框不对称，不能计算总体频率倍数。"
+  },
+  "decisions": [
+    "撤回‘1,204 个呼救器’；改称标题规则命中的候选商品。",
+    "撤回‘关键时刻失灵占差评 27.3%’。",
+    "撤回‘隐私声音相差 78 倍’。",
+    "29,102 仅称待清洗候选记录，不称高纯相关语料。"
+  ]
+}

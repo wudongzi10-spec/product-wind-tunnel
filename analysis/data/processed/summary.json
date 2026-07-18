@@ -1,31 +1,84 @@
 {
-  "amazon": {
-    "scanned_products": 857856,
-    "target_products": 1204,
-    "scanned_reviews": 26125466,
-    "pers_reviews": 17486,
-    "narrative_reviews": 9954
+  "amazon_scan": {
+    "products_scanned": 857856,
+    "reviews_scanned": 26125466,
+    "title_regex_product_candidates": 1204,
+    "title_candidate_reviews": 17486,
+    "narrative_query_hits": 9954
   },
-  "reddit_posts": 1662,
-  "corpus_total": 29102,
-  "negative_reviews": 5277,
-  "negative_top_themes": {
-    "跌倒无人知/长时间倒地": 1442,
-    "客服/退款纠纷": 754,
-    "安装/操作困难": 237,
-    "电池/充电问题": 214,
-    "订阅费/长约/取消难": 197,
-    "拒戴/污名/忘戴": 58
+  "sampling_frames": {
+    "amazon_title_candidates": 17486,
+    "amazon_narrative_queries": 9954,
+    "reddit_query_enriched": 1662
   },
-  "theme_totals": {
-    "跌倒无人知/长时间倒地": 3390,
-    "客服/退款纠纷": 1464,
-    "安装/操作困难": 1351,
-    "电池/充电问题": 990,
-    "订阅费/长约/取消难": 927,
-    "拒戴/污名/忘戴": 410,
-    "摄像头/隐私抵触": 257,
-    "信号/覆盖范围": 104,
-    "误报/报警疲劳": 25
-  }
+  "candidate_records_total": 29102,
+  "negative_title_candidate_reviews": 2491,
+  "negative_title_candidate_theme_hits": {
+    "客服/退款/退换结局": 475,
+    "电池/充电": 130,
+    "订阅费/长约/取消难": 113,
+    "安装/操作困难": 98,
+    "拒戴/污名/忘戴": 23,
+    "信号/覆盖": 19,
+    "跌倒/倒地叙事": 8,
+    "误报/报警疲劳": 6,
+    "摄像头/隐私": 3
+  },
+  "theme_counts_by_frame": {
+    "跌倒/倒地叙事": {
+      "amazon_title_candidates": 14,
+      "amazon_narrative_queries": 3324,
+      "reddit_query_enriched": 52
+    },
+    "客服/退款/退换结局": {
+      "amazon_title_candidates": 1140,
+      "amazon_narrative_queries": 893,
+      "reddit_query_enriched": 166
+    },
+    "安装/操作困难": {
+      "amazon_title_candidates": 617,
+      "amazon_narrative_queries": 419,
+      "reddit_query_enriched": 315
+    },
+    "电池/充电": {
+      "amazon_title_candidates": 385,
+      "amazon_narrative_queries": 302,
+      "reddit_query_enriched": 303
+    },
+    "订阅费/长约/取消难": {
+      "amazon_title_candidates": 384,
+      "amazon_narrative_queries": 307,
+      "reddit_query_enriched": 236
+    },
+    "拒戴/污名/忘戴": {
+      "amazon_title_candidates": 222,
+      "amazon_narrative_queries": 99,
+      "reddit_query_enriched": 89
+    },
+    "摄像头/隐私": {
+      "amazon_title_candidates": 34,
+      "amazon_narrative_queries": 11,
+      "reddit_query_enriched": 212
+    },
+    "信号/覆盖": {
+      "amazon_title_candidates": 59,
+      "amazon_narrative_queries": 25,
+      "reddit_query_enriched": 20
+    },
+    "误报/报警疲劳": {
+      "amazon_title_candidates": 24,
+      "amazon_narrative_queries": 0,
+      "reddit_query_enriched": 1
+    }
+  },
+  "audit_guardrails": [
+    "商品标题正则命中的是候选商品，不等同于已验证的 PERS 产品。",
+    "Amazon 跌倒叙事样本已按同类词预筛，不得用于估计跌倒主题自然发生率。",
+    "Reddit 查询含 camera/refuses to wear 等词，不得与 Amazon 样本计算频率倍数。",
+    "正则多标签编码仅用于检索和生成假设，结论需人工抽检与真实用户验证。"
+  ],
+  "deprecated_claims": [
+    "PERS 差评头号主题是关键时刻失灵（27.3%）",
+    "摄像头/隐私在照护社区是商品评论区的 78 倍"
+  ]
 }

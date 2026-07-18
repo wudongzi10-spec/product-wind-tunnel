@@ -1,0 +1,38 @@
+name: verify-submission
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install verification dependencies
+        run: python -m pip install "pyyaml>=6,<7" "pypdf>=5,<7"
+
+      - name: Compile Python sources
+        run: python -m compileall -q analysis pipeline tools
+
+      - name: Rebuild replay manifest
+        working-directory: pipeline
+        run: python run.py --provider replay
+
+      - name: Verify submission package
+        run: python tools/verify_submission.py

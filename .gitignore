@@ -1,6 +1,15 @@
 # 原始下载数据（体积大，运行 analysis/fetch_*.py 可复现）
 analysis/data/raw/
 
+# 用户生成内容全文（评论、帖子与引用摘录仅限本地分析，不公开再分发）
+analysis/data/processed/eufy_reviews.jsonl
+analysis/data/processed/keyword_reviews.jsonl
+analysis/data/processed/keyword_reviews_hh.jsonl
+analysis/data/processed/pers_reviews.jsonl
+analysis/data/processed/pers_reviews_hh.jsonl
+analysis/data/processed/reddit_posts.jsonl
+analysis/data/processed/quotes_sample.jsonl
+
 # pipeline 运行产出（demo/ 已含示范运行版本）
 pipeline/outputs/
 
@@ -15,3 +24,6 @@ __pycache__/
 
 # Claude 本地配置
 .claude/
+
+# Claude 交接聊天原始记录（仅本地阅读，含完整会话与工具日志）
+claude/
